@@ -11,6 +11,7 @@ import { fetchProjects, type Project } from "../slices/projectSlice";
 import ListMember from "../components/ListMember";
 import AddMember from "../components/AddMember";
 import { setSelectedProject } from "../slices/uiSlice";
+import { useAuth } from "../context/authContext";
 
 interface DetailedMember {
   userId: string;
@@ -43,13 +44,12 @@ export default function ProjectDetails() {
   const [searchTerm, setSearchTerm] = useState("");
   const [sortBy, setSortBy] = useState("");
   const { projects, loading } = useAppSelector((s) => s.projects);
-  const users = useAppSelector((s) => s.auth?.user ?? null);
+  const { user: users } = useAuth();
   const [detailedMembers, setDetailedMembers] = useState<DetailedMember[]>([]);
   const [isMembersLoading, setMembersLoading] = useState(false); // Cờ báo hiệu đang fetch thông tin thành viên
 
   const [tasks, setTasks] = useState<Task[]>([]);
-  const [isTasksLoading, setTasksLoading] = useState(false);
-  const [reloadTasks, setReloadTasks] = useState(0);
+  const [, setTasksLoading] = useState(false);
 
   // Dùng `useRef` để tạo ra các biến "bền vững" không bị reset sau mỗi lần re-render.
   // Chúng được dùng cho cơ chế caching thủ công để tránh gọi API liên tục.
@@ -217,7 +217,7 @@ export default function ProjectDetails() {
       }
     };
     fetchTasksForProject();
-  }, [project?.id, reloadTasks]);
+  }, [project?.id, reloadFlag]);
 
   useEffect(() => {
     if (!project || !project.members || project.members.length === 0) {
@@ -362,7 +362,6 @@ export default function ProjectDetails() {
             searchTerm={searchTerm}
             sortBy={sortBy}
             members={detailedMembers}
-            tasks={tasks} 
           />
         </div>
 

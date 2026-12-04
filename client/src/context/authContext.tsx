@@ -3,7 +3,7 @@ import {
   useContext, // Hook để một component có thể "lắng nghe" và sử dụng Context
   useState,
   useEffect,
-  ReactNode, // Kiểu dữ liệu của TypeScript cho các component con (children)
+  type ReactNode, // Kiểu dữ liệu của TypeScript cho các component con (children)
 } from "react";
 
 interface User {

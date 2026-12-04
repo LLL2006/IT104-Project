@@ -51,7 +51,7 @@ export default function ProjectManagement() {
   );
 
   // Sắp xếp các dự án đã lọc theo ID tăng dần
-  const sortedProjects = filteredProjects.slice().sort((a, b) => a.id - b.id);
+  const sortedProjects = filteredProjects.slice().sort((a, b) => Number(a.id) - Number(b.id));
 
 
   // Tính toán vị trí bắt đầu của mục trên trang hiện tại
